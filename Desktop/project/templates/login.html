@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>login</title>
+    <link rel="stylesheet" href="../static/login.css" />
+</head>
+<body>
+    <main class="card" role="main" aria-labelledby="login-title">
+        <h1 id="login-title">ברוכה השבה</h1>
+        <p class="sub">היכנסי כדי להמשיך</p>
+
+        <!-- הטופס שולח נתונים לשרת -->
+        <form id="login-form" action="/login" method="POST" novalidate>
+        
+        <!-- שדה אימייל -->
+        <div class="field">
+            <label for="email">אימייל</label>
+            <div class="input-wrap">
+            <input id="email" name="email" type="email" placeholder="name@example.com" required autocomplete="username" />
+            </div>
+            <div id="email-error" class="error" aria-live="polite"></div>
+        </div>
+
+        <!-- שדה סיסמה -->
+        <div class="field">
+            <label for="password">סיסמה</label>
+            <div class="input-wrap">
+            <input id="password" name="password" type="password" placeholder="הקלידי סיסמה" required minlength="6" autocomplete="current-password" />
+            <button type="button" class="toggle" id="togglePw">הצג</button>
+            </div>
+            <div id="password-error" class="error" aria-live="polite"></div>
+        </div>
+
+        <!-- שכחתי סיסמה + זכור אותי -->
+        <div class="row">
+            <label class="inline">
+            <input type="checkbox" id="remember" name="remember" /> זכור אותי
+            </label>
+            <a href="/forgot">שכחת סיסמה?</a>
+        </div>
+
+        <!-- כפתור כניסה -->
+        <button class="btn" type="submit">כניסה</button>
+        <p class="helper">אין לך חשבון? <a href="/register">צרי חשבון חדש</a>.</p>
+        </form>
+
+        <footer>בלחיצה על כניסה את מסכימה ל־<a href="/terms">תנאי השימוש</a> ו־<a href="/privacy">מדיניות הפרטיות</a>.</footer>
+    </main>
+
+    <!-- JavaScript: הצגת/הסתרת סיסמה + בדיקה בסיסית -->
+    <script>
+        // הצג/הסתר סיסמה
+        const pw = document.getElementById('password');
+        const toggle = document.getElementById('togglePw');
+        toggle.addEventListener('click', () => {
+        const visible = pw.type === 'text';
+        pw.type = visible ? 'password' : 'text';
+        toggle.textContent = visible ? 'הצג' : 'הסתר';
+        });
+
+        // בדיקות טופס בסיסיות
+        const form = document.getElementById('login-form');
+        const email = document.getElementById('email');
+        const emailErr = document.getElementById('email-error');
+        const password = document.getElementById('password');
+        const passwordErr = document.getElementById('password-error');
+
+        function validateEmail() {
+        if (!email.value.trim()) { emailErr.textContent = 'שדה אימייל חובה.'; return false; }
+        if (!email.checkValidity()) { emailErr.textContent = 'נא להקליד אימייל תקין.'; return false; }
+        emailErr.textContent = ''; return true;
+        }
+        function validatePassword() {
+        if (!password.value.trim()) { passwordErr.textContent = 'שדה סיסמה חובה.'; return false; }
+        if (password.value.length < 6) { passwordErr.textContent = 'הסיסמה חייבת להכיל לפחות 6 תווים.'; return false; }
+        passwordErr.textContent = ''; return true;
+        }
+
+        email.addEventListener('input', validateEmail);
+        password.addEventListener('input', validatePassword);
+
+        form.addEventListener('submit', (e) => {
+        const ok = validateEmail() & validatePassword();
+        if (!ok) e.preventDefault();
+        });
+    </script>
+</body>
+</html>

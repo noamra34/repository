@@ -1,0 +1,9 @@
+architecture: standalone
+auth:
+  rootPassword: "212551121"
+  usernames:
+    - hit
+  passwords:
+    - noam1234
+  databases:
+    - hit
